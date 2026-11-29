@@ -54,6 +54,9 @@ html {
     color: var(--text-primary);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
 }
 
 body {
@@ -65,6 +68,8 @@ body {
     color: var(--text-primary);
     overflow-x: hidden;
     position: relative;
+    width: 100%;
+    max-width: 100%;
     min-height: 100vh;
     min-height: 100dvh;
     -webkit-tap-highlight-color: transparent;
@@ -94,6 +99,9 @@ body {
     padding: 5.5rem 0;
     position: relative;
     border-top: 1px solid var(--border-subtle);
+    overflow: hidden;
+    width: 100%;
+    max-width: 100%;
 }
 
 .section::before {
@@ -111,19 +119,20 @@ body {
     position: absolute;
     top: -1px;
     left: 0;
-    width: 140px;
+    width: 120px;
     height: 2px;
     background: linear-gradient(90deg, transparent, #00f3ff, #10b981, transparent);
-    box-shadow: 0 0 12px rgba(0, 243, 255, 0.85);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
     animation: fiberPulse 11s infinite cubic-bezier(0.4, 0, 0.2, 1);
     pointer-events: none;
+    max-width: 100%;
 }
 
 @keyframes fiberPulse {
-    0% { transform: translateX(-150px); opacity: 0; }
+    0% { transform: translateX(-130px); opacity: 0; }
     15% { opacity: 1; }
     85% { opacity: 1; }
-    100% { transform: translateX(calc(100vw + 150px)); opacity: 0; }
+    100% { transform: translateX(calc(100% + 130px)); opacity: 0; }
 }
 
 .section-header {
@@ -450,6 +459,8 @@ body {
     border: 1px solid rgba(0, 243, 255, 0.3);
     border-radius: 3px;
     margin-bottom: 1.35rem;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 .badge-dot {
@@ -458,14 +469,17 @@ body {
     border-radius: 50%;
     background-color: var(--cyan);
     box-shadow: 0 0 6px var(--cyan);
+    flex-shrink: 0;
 }
 
 .badge-label {
     font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 1.5px;
+    font-size: clamp(0.62rem, 2.1vw, 0.75rem);
+    letter-spacing: 1.2px;
     color: var(--cyan);
     font-weight: 600;
+    line-height: 1.35;
+    word-break: break-word;
 }
 
 /* Terminal typing effect container */
@@ -1886,6 +1900,7 @@ select.cyber-input option {
 /* Vendor & Protocol Ecosystem Ticker */
 .ecosystem-ticker {
     width: 100%;
+    max-width: 100%;
     background: #070b13;
     border-top: 1px solid var(--border-tech);
     border-bottom: 1px solid var(--border-tech);
@@ -1893,6 +1908,7 @@ select.cyber-input option {
     padding: 0.85rem 0;
     position: relative;
     z-index: 2;
+    contain: paint;
 }
 
 .ticker-track {
@@ -2170,14 +2186,31 @@ select.cyber-input option {
         gap: 1.25rem;
     }
 
+    .footer {
+        padding: 3rem 0 calc(5.5rem + env(safe-area-inset-bottom));
+    }
+
     .footer-content {
         flex-direction: column;
-        gap: 1.25rem;
+        gap: 1.5rem;
+        text-align: center;
+        align-items: center;
+    }
+
+    .footer-left {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.75rem;
         text-align: center;
     }
 
-    .footer {
-        padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    .footer-right {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 0.75rem;
+        text-align: center;
     }
 }
 
@@ -2190,8 +2223,9 @@ select.cyber-input option {
     .floating-wa-pill {
         bottom: calc(1rem + env(safe-area-inset-bottom));
         right: 1rem;
-        padding: 8px 14px;
-        font-size: 0.78rem;
+        padding: 9px 15px;
+        font-size: 0.8rem;
+        max-width: calc(100vw - 2rem);
     }
 
     .section {
@@ -2282,6 +2316,42 @@ select.cyber-input option {
 
     .map-preview-box iframe {
         height: 230px;
+    }
+}
+
+@media (max-width: 480px) {
+    .floating-wa-pill {
+        bottom: calc(0.85rem + env(safe-area-inset-bottom));
+        right: 0.85rem;
+        padding: 8px 13px;
+        gap: 8px;
+        font-size: 0.76rem;
+        max-width: calc(100vw - 1.7rem);
+    }
+
+    .wa-status-text {
+        display: none;
+    }
+
+    .wa-sep {
+        display: none;
+    }
+
+    .hero-badge {
+        padding: 4px 10px;
+    }
+
+    .badge-label {
+        font-size: 0.65rem;
+        letter-spacing: 0.8px;
+    }
+
+    .telemetry-title {
+        font-size: 0.68rem;
+    }
+
+    .telemetry-badge {
+        font-size: 0.6rem;
     }
 }
 
