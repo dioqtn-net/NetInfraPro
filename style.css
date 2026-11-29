@@ -570,49 +570,6 @@ body {
     animation: blink 1s step-end infinite;
 }
 
-/* Interactive Quick CLI Commands */
-.terminal-quick-cmds {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0.55rem 1rem 0.65rem;
-    background: #090e1a;
-    border-top: 1px solid var(--border-subtle);
-}
-
-.quick-cmd-label {
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    font-weight: 700;
-    letter-spacing: 1px;
-}
-
-.quick-cmd-btn {
-    background: transparent;
-    border: 1px solid rgba(0, 243, 255, 0.25);
-    color: var(--cyan);
-    font-family: var(--font-mono);
-    font-size: 0.74rem;
-    padding: 3px 8px;
-    border-radius: 3px;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    min-height: 28px;
-}
-
-.quick-cmd-btn:hover {
-    background: rgba(0, 243, 255, 0.12);
-    border-color: var(--cyan);
-    box-shadow: 0 0 10px rgba(0, 243, 255, 0.35);
-    transform: translateY(-1px);
-}
-
-.quick-cmd-btn:active {
-    transform: translateY(0);
-}
-
 .hero-subtitle {
     font-size: clamp(1.05rem, 1.6vw, 1.2rem);
     color: var(--text-primary);

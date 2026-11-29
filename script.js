@@ -245,7 +245,7 @@ function initTopologyCanvas() {
     renderMesh();
 }
 
-/* Terminal typing effect for hero title & interactive quick CLI commands */
+/* Terminal typing effect for hero title */
 function initTerminalTyping() {
     const textTarget = document.getElementById('terminal-typing');
     if (!textTarget) return;
@@ -253,77 +253,34 @@ function initTerminalTyping() {
     const fullMessage = "> ping 192.168.1.1... Connection Established. Welcome to NetInfraPro Consulting.";
     let charIndex = 0;
     let isDeleting = false;
-    let typingTimer = null;
-    let isOverridden = false;
-    let overrideResumeTimer = null;
 
     function typeLoop() {
-        if (isOverridden) return;
-
         if (!isDeleting) {
             textTarget.textContent = fullMessage.substring(0, charIndex + 1);
             charIndex++;
 
             if (charIndex === fullMessage.length) {
-                typingTimer = setTimeout(() => {
+                setTimeout(() => {
                     isDeleting = true;
                     typeLoop();
                 }, 5000);
                 return;
             }
-            typingTimer = setTimeout(typeLoop, 50);
+            setTimeout(typeLoop, 50);
         } else {
             textTarget.textContent = fullMessage.substring(0, charIndex - 1);
             charIndex--;
 
             if (charIndex === 0) {
                 isDeleting = false;
-                typingTimer = setTimeout(typeLoop, 800);
+                setTimeout(typeLoop, 800);
                 return;
             }
-            typingTimer = setTimeout(typeLoop, 25);
+            setTimeout(typeLoop, 25);
         }
     }
 
     typeLoop();
-
-    // Quick Command Buttons
-    const quickCmdBtns = document.querySelectorAll('.quick-cmd-btn');
-    quickCmdBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const cmd = btn.getAttribute('data-cmd');
-            if (!cmd) return;
-
-            isOverridden = true;
-            clearTimeout(typingTimer);
-            clearTimeout(overrideResumeTimer);
-
-            if (cmd === 'ping') {
-                textTarget.textContent = "> ping 1.1.1.1: 64 bytes icmp_seq=1 ttl=64 time=1.24 ms [ONLINE/STABLE]";
-            } else if (cmd === 'stack') {
-                textTarget.textContent = "> core.vendors: MikroTik RouterOS | Cisco IOS | Aruba | Ruijie | ZTE [READY]";
-            } else if (cmd === 'services') {
-                textTarget.textContent = "> routing to #services... Loading enterprise catalog.";
-                const target = document.getElementById('services');
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            } else if (cmd === 'contact') {
-                textTarget.textContent = "> routing to #contact... Opening consultation channel.";
-                const target = document.getElementById('contact');
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth' });
-                }
-            }
-
-            overrideResumeTimer = setTimeout(() => {
-                isOverridden = false;
-                charIndex = 0;
-                isDeleting = false;
-                typeLoop();
-            }, 4000);
-        });
-    });
 }
 
 /* Live Network Telemetry widget: real-time TX/RX mini graph and metrics simulation */
